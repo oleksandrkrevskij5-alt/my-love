@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>❤️ Для тебя ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Градиент фона по твоим цветам */
+            background: linear-gradient(135deg, #F3CFCE, #F2B1B1, #F09393);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333; /* Темно-серый текст для мягкости */
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .birthday {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .cake {
+            font-size: 4.5rem;
+            margin: 15px 0;
+        }
+
+        .love-text {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+        }
+
+        /* Кнопка */
+        .btn {
+            background-color: #ffffff;
+            color: #F09393;
+            border: none;
+            padding: 18px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: scale(0.92);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Большое бьющееся сердце */
+        #big-heart {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15rem; 
+            z-index: 100;
+            filter: drop-shadow(0 0 30px rgba(240, 147, 147, 0.8));
+            user-select: none;
+        }
+
+        .beating {
+            animation: beat 0.8s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            15% { transform: translate(-50%, -50%) scale(1.2); }
+            30% { transform: translate(-50%, -50%) scale(1); }
+            45% { transform: translate(-50%, -50%) scale(1.1); }
+            60% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Летящие фоновые сердечки */
+        .heart-particle {
+            position: absolute;
+            color: #FF2D55; /* Красные сердечки, как ты и просил */
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 5s linear forwards;
+            opacity: 0.7; /* Легкая прозрачность для мягкости */
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-content">
+        <div class="birthday">Поздравляю с днём рождения!!!</div>
+        <div class="cake">🎂</div>
+        <div class="love-text">Я люблю тебя киса ❤️</div>
+        
+        <button class="btn" onclick="showBigHeart()">
+            И я тебя люблю, мой хороший ❤️
+        </button>
+    </div>
+
+    <div id="big-heart">❤️</div>
+
+    <script>
+        // Функция создания фоновых сердечек
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart-particle");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            // Случайный размер для разнообразия
+            heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+            // Случайная скорость
+            heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(heart);
+
+            // Удаляем элемент после завершения анимации
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Интервал создания сердечек (500мс)
+        setInterval(createHeart, 500);
+
+        // Функция активации большого сердца
+        function showBigHeart() {
+            const bigHeart = document.getElementById('big-heart');
+            const mainContent = document.getElementById('main-content');
+            
+            mainContent.style.opacity = '0'; // Плавно убираем текст
+            setTimeout(() => {
+                mainContent.style.display = 'none'; // Скрываем блок полностью
+            }, 500);
+            
+            bigHeart.style.display = 'block'; // Показываем большое сердце
+            bigHeart.classList.add('beating'); // Запускаем пульсацию
+            
+            // Легкая вибрация, если поддерживается
+            if (window.navigator.vibrate) {
+                window.navigator.vibrate([100, 50, 100]);
+            }
+        }
+    </script>
+</body>
+</html>
